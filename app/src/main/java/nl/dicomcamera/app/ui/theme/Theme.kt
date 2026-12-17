@@ -17,15 +17,16 @@ import androidx.compose.ui.unit.sp
 import nl.dicomcamera.app.R
 
 /**
- * Shared with Rebost: cool linen canvas, deep teal CTAs, turquoise signal, gold accents.
+ * Flat design language: white canvas, deep teal CTAs, solid color blocks and 1 px lines.
+ * No tints, shadows or gradients; square corners.
  * Typography: Plus Jakarta Sans + IBM Plex Mono for IDs / UIDs.
  */
 object DicomColors {
-    val Linen = Color(0xFFF4F7F7)
+    val Linen = Color(0xFFFFFFFF)
     val Ink = Color(0xFF0F172A)
 
-    /** Soft teal-tinted chrome for top bars. */
-    val Chrome = Color(0xFFEAF6F4)
+    /** Flat white chrome for top / bottom bars. */
+    val Chrome = Color(0xFFFFFFFF)
 
     /** Deep teal — primary fills / borders (white text). */
     val Forest = Color(0xFF0F766E)
@@ -47,8 +48,12 @@ object DicomColors {
     val GoldInk = Color(0xFF8A6A0A)
     val GoldSoft = Color(0x33D4A017)
 
+    /** Solid lab-banner amber and its text. */
+    val Amber = Color(0xFFFBF1D0)
+    val AmberInk = Color(0xFF6B4F00)
+
     val White = Color(0xFFFFFFFF)
-    val Panel = Color(0xFFFCFEFE)
+    val Panel = Color(0xFFFFFFFF)
     val Hairline = Color(0xFFD7E0E0)
     val Rose = Color(0xFFBE123C)
     val RoseSoft = Color(0x22BE123C)
@@ -84,11 +89,12 @@ object DicomType {
 }
 
 object DicomShapes {
-    val Panel = RoundedCornerShape(14.dp)
-    val Control = RoundedCornerShape(12.dp)
-    val Chip = RoundedCornerShape(999.dp)
-    val Thumb = RoundedCornerShape(10.dp)
-    val Search = RoundedCornerShape(22.dp)
+    private val Square = RoundedCornerShape(0.dp)
+    val Panel = Square
+    val Control = Square
+    val Chip = Square
+    val Thumb = Square
+    val Search = Square
 }
 
 val BrandGradient = Brush.linearGradient(
@@ -106,7 +112,7 @@ private val LightColors = lightColorScheme(
     onBackground = DicomColors.Ink,
     surface = DicomColors.Panel,
     onSurface = DicomColors.Ink,
-    surfaceVariant = Color(0xFFE8F0F0),
+    surfaceVariant = Color(0xFFF1F5F5),
     onSurfaceVariant = DicomColors.Slate700,
     outline = DicomColors.Hairline,
     error = DicomColors.Rose,
@@ -191,11 +197,11 @@ private val DicomTypography = Typography(
 )
 
 private val DicomMaterialShapes = Shapes(
-    extraSmall = RoundedCornerShape(8.dp),
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(12.dp),
-    large = RoundedCornerShape(14.dp),
-    extraLarge = RoundedCornerShape(18.dp),
+    extraSmall = RoundedCornerShape(0.dp),
+    small = RoundedCornerShape(0.dp),
+    medium = RoundedCornerShape(0.dp),
+    large = RoundedCornerShape(0.dp),
+    extraLarge = RoundedCornerShape(0.dp),
 )
 
 @Composable

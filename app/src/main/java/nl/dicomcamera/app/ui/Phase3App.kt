@@ -1111,7 +1111,7 @@ private fun WorklistTab(
                             ).joinToString(" · "),
                             onClick = { onWorklistSelected(entry) },
                             trailing = {
-                                MetaChip(text = "Demo", foreground = DicomColors.GoldInk)
+                                MetaChip(text = "Demo", background = DicomColors.Amber, foreground = DicomColors.AmberInk)
                             },
                         )
                     }
@@ -1341,17 +1341,17 @@ private fun CaptureSessionScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SoftPanel(
-            background = DicomColors.TealSoft,
-            border = DicomColors.Teal.copy(alpha = 0.35f),
+            background = DicomColors.Forest,
+            border = DicomColors.Forest,
         ) {
-            SectionLabel("Confirm patient", color = DicomColors.Forest)
+            SectionLabel("Confirm patient", color = DicomColors.White)
             Text(
                 text = patientBanner,
-                style = MaterialTheme.typography.titleMedium.copy(color = DicomColors.Forest),
+                style = MaterialTheme.typography.titleMedium.copy(color = DicomColors.White),
             )
             Text(
                 text = "Capture multiple photos/videos, then Send all.",
-                style = MaterialTheme.typography.bodySmall,
+                style = MaterialTheme.typography.bodySmall.copy(color = DicomColors.White),
             )
         }
 
@@ -1504,14 +1504,14 @@ private fun CaptureSessionScreen(
                             MetaChip(
                                 text = item.status.name,
                                 background = when (item.status) {
-                                    SessionItemStatus.STORED -> DicomColors.TealSoft
-                                    SessionItemStatus.FAILED -> DicomColors.RoseSoft
-                                    else -> DicomColors.GoldSoft
+                                    SessionItemStatus.STORED -> DicomColors.Forest
+                                    SessionItemStatus.FAILED -> DicomColors.Rose
+                                    else -> DicomColors.Amber
                                 },
                                 foreground = when (item.status) {
-                                    SessionItemStatus.STORED -> DicomColors.ForestMid
-                                    SessionItemStatus.FAILED -> DicomColors.Rose
-                                    else -> DicomColors.GoldInk
+                                    SessionItemStatus.STORED -> DicomColors.White
+                                    SessionItemStatus.FAILED -> DicomColors.White
+                                    else -> DicomColors.AmberInk
                                 },
                                 mono = true,
                             )
@@ -1631,16 +1631,12 @@ private fun ResultScreen(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         SoftPanel(
-            background = if (success) DicomColors.TealSoft else DicomColors.GoldSoft,
-            border = if (success) {
-                DicomColors.ForestMid.copy(alpha = 0.35f)
-            } else {
-                DicomColors.Gold.copy(alpha = 0.4f)
-            },
+            background = if (success) DicomColors.Forest else DicomColors.Amber,
+            border = if (success) DicomColors.Forest else DicomColors.Amber,
         ) {
             SectionLabel(
                 if (success) "Success" else "Incomplete",
-                color = if (success) DicomColors.ForestMid else DicomColors.GoldInk,
+                color = if (success) DicomColors.White else DicomColors.AmberInk,
             )
             Text(
                 text = if (success) {
@@ -1649,12 +1645,13 @@ private fun ResultScreen(
                     "Batch incomplete — check pending / session"
                 },
                 style = MaterialTheme.typography.titleLarge,
-                color = if (success) DicomColors.Forest else DicomColors.GoldInk,
+                color = if (success) DicomColors.White else DicomColors.AmberInk,
             )
             Text(
                 message,
                 style = MaterialTheme.typography.bodyMedium,
                 fontFamily = DicomType.Mono,
+                color = if (success) DicomColors.White else DicomColors.AmberInk,
             )
         }
         ForestButton(text = "Done", onClick = onDone, modifier = Modifier.fillMaxWidth())

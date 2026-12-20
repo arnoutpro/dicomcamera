@@ -22,7 +22,7 @@ Prefer CycloneDX / SPDX once CI is wired; until then attach the deps dump + APK 
 |---|---|
 | Unit (DICOM) | `./gradlew :dicom:testDebugUnitTest` |
 | Unit (identity) | `./gradlew :identity:testDebugUnitTest` |
-| APK | `./gradlew :app:assembleStagingDebug` → `dist/dicomcamera-staging-debug.apk` |
+| APK | `./gradlew :app:assembleStagingDebug` → `dist/dicomcamera-staging-debug-<version>.apk` |
 | Device smoke | Capture → review → archive/pending on target MDM build |
 
 Record pass/fail, git SHA, and device model in the pilot evidence folder.

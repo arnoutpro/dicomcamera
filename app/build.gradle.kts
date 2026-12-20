@@ -107,6 +107,8 @@ dependencies {
     implementation("androidx.camera:camera-lifecycle:1.4.1")
     implementation("androidx.camera:camera-view:1.4.1")
     implementation("androidx.camera:camera-video:1.4.1")
+    // Barcode decoding for the Patient ID scan button (on-device, no Google services / network).
+    implementation("com.google.zxing:core:3.5.3")
 
     implementation("androidx.security:security-crypto:1.1.0")
     implementation("androidx.datastore:datastore-preferences:1.1.1")

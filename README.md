@@ -72,11 +72,15 @@
 <p align="center">
   <img src="branding/screenshots/worklist-dark.png" alt="Worklist, dark theme" width="23%" />
   &nbsp;
+  <img src="branding/screenshots/manual-dark.png" alt="Manual entry, dark theme" width="23%" />
+  &nbsp;
+  <img src="branding/screenshots/archive-dark.png" alt="Archive, dark theme" width="23%" />
+  &nbsp;
   <img src="branding/screenshots/settings-dark.png" alt="Settings, dark theme" width="23%" />
 </p>
 
 <p align="center">
-  <sub>Worklist · Manual · Archive · Settings, light and dark — staging lab build (not for clinical use)</sub>
+  <sub>Worklist · Manual · Archive · Settings, light (top) and dark (bottom) — staging lab build (not for clinical use)</sub>
 </p>
 
 ---

@@ -686,7 +686,7 @@ fun Phase3App() {
                         modifier = Modifier
                             .fillMaxSize()
                             .verticalScroll(rememberScrollState())
-                            .padding(16.dp),
+                            .padding(12.dp),
                         verticalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
                         if (pendingCount > 0) {
@@ -1079,7 +1079,7 @@ private fun WorklistTab(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         SegmentedChoice(
@@ -1361,7 +1361,7 @@ private fun CaptureSessionScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SoftPanel(
@@ -1726,7 +1726,7 @@ private fun PendingScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         SoftPanel {

@@ -1,7 +1,7 @@
 # Arnout.pro DICOM Camera
 
 <p align="center">
-  <img src="branding/readme-hero-1280x320.png" alt="Arnout.pro DICOM Camera" width="100%" />
+  <img src="branding/readme-hero-1280x320-v2.png" alt="Arnout.pro DICOM Camera" width="100%" />
 </p>
 
 ---
@@ -177,7 +177,7 @@ Ready for a future Google Play listing and GitHub social preview:
 | **Play icon** | **512 × 512** | [`branding/play-store/icon-512.png`](branding/play-store/icon-512.png) |
 | **Play feature graphic** | **1024 × 500** | [`branding/play-store/feature-graphic-1024x500.png`](branding/play-store/feature-graphic-1024x500.png) |
 | GitHub / OG banner | 1280 × 640 | [`branding/github-banner-1280x640.png`](branding/github-banner-1280x640.png) |
-| README hero | 1280 × 320 | [`branding/readme-hero-1280x320.png`](branding/readme-hero-1280x320.png) |
+| README hero | 1280 × 320 | [`branding/readme-hero-1280x320-v2.png`](branding/readme-hero-1280x320-v2.png) |
 
 <p align="center">
   <img src="branding/play-store/icon-512.png" alt="App icon 512" width="128" />

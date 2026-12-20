@@ -12,14 +12,14 @@ Prebuilt **Android APKs** for lab colleagues who want to try **Arnout.pro DICOM 
 
 | File | Purpose |
 |---|---|
-| `dicomcamera-staging-debug-0.8.1.apk` | Installable **staging** debug APK (the one you sideload) |
+| `dicomcamera-staging-debug-1.0.0.apk` | Installable **staging** debug APK (the one you sideload) |
 | `README.md` | This guide |
 
 | | Current APK |
 |---|---|
 | **App label** | Arnout.pro DICOM Camera |
 | **Package** | `nl.dicomcamera.app.staging` |
-| **Version** | `0.8.1-staging` (`versionCode` 23) |
+| **Version** | `1.0.0-staging` (`versionCode` 24) |
 | **Min / target SDK** | 26 / 35 (Android 8.0+) |
 | **Signing** | Android **debug** keystore (not a release / Play key) |
 | **Flavor** | `staging` — empty PACS defaults; you configure Settings (or MDM later). Cleartext HTTP blocked (use DIMSE or HTTPS for DICOMweb/EHR; **dev** flavor still allows lab Orthanc HTTP). |
@@ -38,14 +38,14 @@ CI also uploads fresh debug APKs as workflow artifacts on pushes/PRs (`dicomcame
 
 ```bash
 adb devices
-adb install -r dist/dicomcamera-staging-debug-0.8.1.apk
+adb install -r dist/dicomcamera-staging-debug-1.0.0.apk
 ```
 
 `-r` replaces an older install of the **same** package id.
 
 ### Option B — file copy (no PC toolchain)
 
-1. Copy `dicomcamera-staging-debug-0.8.1.apk` to the phone (Drive, USB, secure share — your IT policy).  
+1. Copy `dicomcamera-staging-debug-1.0.0.apk` to the phone (Drive, USB, secure share — your IT policy).  
 2. Open the file in Files / Downloads.  
 3. Allow **Install unknown apps** for that source if Android prompts.  
 4. Install → open **Arnout.pro DICOM Camera**.

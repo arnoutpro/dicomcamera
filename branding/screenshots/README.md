@@ -1,11 +1,12 @@
 # App screenshots
 
-Captured from the **staging** debug build on an Android emulator (lab / pilot UI).
+Renders of the current flat UI (v0.8.1, light and dark) used in the root README. They are design renders of the app screens, not device captures. Replace them with real device screenshots when convenient.
 
 | File | Screen |
 |---|---|
-| `worklist.png` | Worklist + demo patients |
+| `worklist.png` / `worklist-dark.png` | Worklist + demo patients |
+| `manual.png` | Manual entry with barcode scan |
 | `archive.png` | Archive / pending |
-| `settings.png` | Settings hub + About |
+| `settings.png` / `settings-dark.png` | Settings with Appearance and Configuration |
 
 Not for clinical use — see root `DISCLAIMER.md`.

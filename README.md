@@ -13,6 +13,7 @@
 - **VL Photographic Image Storage** (JPEG Baseline)  
 - **Video Photographic Image Storage** (MPEG-4 AVC/H.264 / `MPEG4HP41`)  
 - Session tray, review, batch store, pending retry queue  
+- **Barcode scanning** (Code 128, QR, Data Matrix, …) for the Patient ID field in the camera, or via a keyboard-wedge scanner  
 
 ### Identity & workflow
 - **Modality Worklist** (DIMSE C-FIND) with date picker & filters  
@@ -26,6 +27,10 @@
 - **DICOMweb:** QIDO-RS + STOW-RS (selectable per site)  
 - Android **Managed Configurations** (MDM) for AE Titles, hosts, EHR endpoints  
 - **ATNA-style** audit export (system save dialog)  
+
+### Look & feel
+- **Flat design** matching the Arnout.pro tools: square corners, solid colour blocks, 1 px lines, edge-to-edge sections  
+- **Light, dark or system** theme, switchable in Settings → Appearance  
 
 ### Privacy by design
 - App-private staging only — **never** the system gallery  
@@ -55,15 +60,23 @@
 ## Screenshots
 
 <p align="center">
-  <img src="branding/screenshots/worklist.png" alt="Worklist with demo patients" width="30%" />
+  <img src="branding/screenshots/worklist.png" alt="Worklist with demo patients" width="23%" />
   &nbsp;
-  <img src="branding/screenshots/archive.png" alt="Archive and pending uploads" width="30%" />
+  <img src="branding/screenshots/manual.png" alt="Manual entry with barcode scan" width="23%" />
   &nbsp;
-  <img src="branding/screenshots/settings.png" alt="Settings and About" width="30%" />
+  <img src="branding/screenshots/archive.png" alt="Archive and pending uploads" width="23%" />
+  &nbsp;
+  <img src="branding/screenshots/settings.png" alt="Settings with appearance and configuration" width="23%" />
 </p>
 
 <p align="center">
-  <sub>Worklist · Archive · Settings — staging lab build (not for clinical use)</sub>
+  <img src="branding/screenshots/worklist-dark.png" alt="Worklist, dark theme" width="23%" />
+  &nbsp;
+  <img src="branding/screenshots/settings-dark.png" alt="Settings, dark theme" width="23%" />
+</p>
+
+<p align="center">
+  <sub>Worklist · Manual · Archive · Settings, light and dark — staging lab build (not for clinical use)</sub>
 </p>
 
 ---
@@ -127,6 +140,8 @@ Modules: `:app` · `:dicom` (dcm4che) · `:identity` (FHIR/HL7 clients).
 # APK → app/build/outputs/apk/staging/debug/
 ```
 
+**Just want to try it?** Download the staging APK from [`dist/`](dist/) (or the latest `v*-lab` release) and open it on an Android 8+ phone. See [`dist/README.md`](dist/README.md).
+
 ### Local PACS + EHR demo harnesses
 
 ```bash
@@ -166,8 +181,8 @@ Ready for a future Google Play listing and GitHub social preview:
   <img src="branding/play-store/feature-graphic-1024x500.png" alt="Feature graphic" width="512" />
 </p>
 
-Typography: **Sansation** (SIL OFL) — see [`docs/licenses/SIL-OFL-Sansation.txt`](docs/licenses/SIL-OFL-Sansation.txt).  
-In-app chrome: **Arnout.pro** (Bold) left · **DICOM Camera** (Regular) right.
+Typography in the app: **Plus Jakarta Sans** and **IBM Plex Mono**. Brand artwork in `branding/` uses **Sansation** (SIL OFL) — see [`docs/licenses/SIL-OFL-Sansation.txt`](docs/licenses/SIL-OFL-Sansation.txt).  
+In-app chrome: **Arnout.pro** wordmark with a teal ".pro" left · **DICOM Camera** right.
 
 Details: [`branding/README.md`](branding/README.md).
 
@@ -187,6 +202,8 @@ branding/     Icons, banners, Play Store graphics
 ---
 
 ## Roadmap snapshot
+
+**Current version:** 0.8.1 (staging lab build). Latest changes: flat redesign, dark mode, barcode scan, edge-to-edge layout.
 
 Phases **0–5** are implemented in-repo (foundations → store → worklist/append → video/session → dual-stack/MDM/ATNA → FHIR/HL7 + compliance drafts).
 
@@ -218,4 +235,4 @@ Licensed under the **Apache License 2.0** — see [`LICENSE`](LICENSE).
 
 **Not for clinical use** until your organisation completes applicable regulatory and privacy steps. Read [`DISCLAIMER.md`](DISCLAIMER.md) before deploying or testing with any patient data.
 
-**Sansation** font: SIL Open Font License 1.1 (`docs/licenses/SIL-OFL-Sansation.txt`).
+**Sansation** (brand artwork), **Plus Jakarta Sans** and **IBM Plex Mono** (app): SIL Open Font License 1.1 (`docs/licenses/SIL-OFL-Sansation.txt`).

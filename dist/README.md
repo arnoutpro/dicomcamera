@@ -123,8 +123,9 @@ After app changes that should ship in `dist/`:
 
 ```bash
 ./gradlew :app:assembleStagingDebug
-cp -f app/build/outputs/apk/staging/debug/app-staging-debug.apk \
-  dist/dicomcamera-staging-debug-0.8.1.apk
+rm -f dist/dicomcamera-staging-debug-*.apk
+cp app/build/outputs/apk/staging/debug/app-staging-debug.apk \
+  dist/dicomcamera-staging-debug-<versionName>.apk
 ```
 
 Bump `versionCode` / `versionName` in `app/build.gradle.kts` when you publish a new sideload drop so phones and humans can tell builds apart.

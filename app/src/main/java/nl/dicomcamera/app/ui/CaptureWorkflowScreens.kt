@@ -86,7 +86,7 @@ fun PatientSetupScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         SoftPanel {
@@ -261,7 +261,7 @@ fun ReviewSessionScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         SoftPanel {
@@ -748,7 +748,7 @@ fun ArchiveResultScreen(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         StatusBanner(

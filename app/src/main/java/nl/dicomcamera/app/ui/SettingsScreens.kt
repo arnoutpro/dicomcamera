@@ -207,7 +207,7 @@ private fun SettingsHub(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         StatusBanner(
@@ -391,7 +391,7 @@ private fun TransportSection(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         QuietOutlinedButton(text = "← Back & save", onClick = onBack)
@@ -457,7 +457,7 @@ private fun LocalAeSection(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         QuietOutlinedButton(text = "← Back & save", onClick = onBack)
@@ -527,7 +527,7 @@ private fun RemoteDicomSection(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         QuietOutlinedButton(text = "← Back & save", onClick = onBack)
@@ -669,7 +669,7 @@ private fun MwlSection(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         QuietOutlinedButton(text = "← Back & save", onClick = onBack)
@@ -846,7 +846,7 @@ private fun EhrIdentitySection(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         QuietOutlinedButton(text = "← Back & save", onClick = onBack)
@@ -1034,7 +1034,7 @@ private fun LoggingSection(
         modifier = Modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp),
+            .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         QuietOutlinedButton(text = "← Back & save", onClick = onBack)

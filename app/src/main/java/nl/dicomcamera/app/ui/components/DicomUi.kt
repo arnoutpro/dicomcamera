@@ -41,6 +41,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
@@ -164,16 +165,30 @@ fun SoftPanel(
     shape: RoundedCornerShape = DicomShapes.Panel,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .clip(shape)
-            .background(background)
-            .border(1.dp, border, shape)
-            .padding(contentPadding),
-        verticalArrangement = Arrangement.spacedBy(10.dp),
-        content = content,
-    )
+    val flat = background == DicomColors.Panel
+    if (flat) {
+        // Plain section: no box, edge to edge, 1 px line on top.
+        val line = border
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .drawBehind { drawRect(line, size = androidx.compose.ui.geometry.Size(size.width, 1.dp.toPx())) }
+                .padding(top = 12.dp, bottom = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            content = content,
+        )
+    } else {
+        Column(
+            modifier = modifier
+                .fillMaxWidth()
+                .clip(shape)
+                .background(background)
+                .border(1.dp, border, shape)
+                .padding(contentPadding),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+            content = content,
+        )
+    }
 }
 
 /**

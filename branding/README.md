@@ -36,11 +36,10 @@ Set the GitHub repo **Social preview** image to `github-banner-1280x640.png` (Se
 
 ## Regenerating
 
-From the repo root (requires Pillow + the Sansation TTFs):
+The GitHub banner, README hero and Play feature graphic are built from the app icon (`app-icon-512.png`) and the Sansation fonts. From the repo root (needs Node and Playwright):
 
 ```bash
-# see scripts in history / regenerate with the same sizes if brand colours change
-python3 -c "print('Use the generator committed with the landing PR, or re-run the branding script.')"
+node branding/tools/make-banners.js
 ```
 
-Launcher mipmaps inside the Android app are generated separately under `app/src/main/res/mipmap-*`.
+The app icon itself is drawn in `app-icon.svg`; the Android launcher files under `app/src/main/res/` (adaptive foreground/background and `mipmap-*`) are rendered from it.

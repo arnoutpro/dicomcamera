@@ -12,7 +12,7 @@ Prebuilt **Android APKs** for lab colleagues who want to try **Arnout.pro DICOM 
 
 | File | Purpose |
 |---|---|
-| `dicomcamera-staging-debug.apk` | Installable **staging** debug APK (the one you sideload) |
+| `dicomcamera-staging-debug-0.8.1.apk` | Installable **staging** debug APK (the one you sideload) |
 | `README.md` | This guide |
 
 | | Current APK |
@@ -38,14 +38,14 @@ CI also uploads fresh debug APKs as workflow artifacts on pushes/PRs (`dicomcame
 
 ```bash
 adb devices
-adb install -r dist/dicomcamera-staging-debug.apk
+adb install -r dist/dicomcamera-staging-debug-0.8.1.apk
 ```
 
 `-r` replaces an older install of the **same** package id.
 
 ### Option B — file copy (no PC toolchain)
 
-1. Copy `dicomcamera-staging-debug.apk` to the phone (Drive, USB, secure share — your IT policy).  
+1. Copy `dicomcamera-staging-debug-0.8.1.apk` to the phone (Drive, USB, secure share — your IT policy).  
 2. Open the file in Files / Downloads.  
 3. Allow **Install unknown apps** for that source if Android prompts.  
 4. Install → open **Arnout.pro DICOM Camera**.
@@ -123,8 +123,9 @@ After app changes that should ship in `dist/`:
 
 ```bash
 ./gradlew :app:assembleStagingDebug
-cp -f app/build/outputs/apk/staging/debug/app-staging-debug.apk \
-  dist/dicomcamera-staging-debug.apk
+rm -f dist/dicomcamera-staging-debug-*.apk
+cp app/build/outputs/apk/staging/debug/app-staging-debug.apk \
+  dist/dicomcamera-staging-debug-<versionName>.apk
 ```
 
 Bump `versionCode` / `versionName` in `app/build.gradle.kts` when you publish a new sideload drop so phones and humans can tell builds apart.
@@ -164,3 +165,7 @@ Dev APKs are usually **not** committed here; use CI artifacts or a local build.
 | [`../docs/compliance/DICOM_CONFORMANCE_STATEMENT.md`](../docs/compliance/DICOM_CONFORMANCE_STATEMENT.md) | DICOM behaviour |
 
 **Project:** [arnoutpro/dicomcamera](https://github.com/arnoutpro/dicomcamera) · **Brand:** [Arnout.pro](https://arnout.pro)
+
+## Naming
+
+The APK file name carries the version (`dicomcamera-staging-debug-<versionName>.apk`). When bumping the version, rename the file together with `versionName` so the name always matches what is inside.

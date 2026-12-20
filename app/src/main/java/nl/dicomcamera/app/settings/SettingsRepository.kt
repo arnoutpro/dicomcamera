@@ -212,6 +212,19 @@ class SettingsRepository(private val context: Context) {
         val identityMode = stringPreferencesKey("identity_lookup_mode")
         val adminLocked = booleanPreferencesKey("admin_config_locked")
         val loggingEnabled = booleanPreferencesKey("logging_enabled")
+        val themeMode = stringPreferencesKey("theme_mode")
+    }
+
+    /**
+     * Appearance (System / Light / Dark). A device-local UI preference, so it stays editable
+     * even when MDM locks the PACS / EHR settings.
+     */
+    val themeMode: Flow<ThemeMode> = context.dataStore.data.map { prefs ->
+        ThemeMode.fromName(prefs[Keys.themeMode])
+    }
+
+    suspend fun setThemeMode(mode: ThemeMode) {
+        context.dataStore.edit { prefs -> prefs[Keys.themeMode] = mode.name }
     }
 
     /**

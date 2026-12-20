@@ -1,12 +1,18 @@
 package nl.dicomcamera.app.ui.theme
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
+import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -22,17 +28,34 @@ import nl.dicomcamera.app.R
  * Typography: Plus Jakarta Sans + IBM Plex Mono for IDs / UIDs.
  */
 object DicomColors {
-    val Linen = Color(0xFFFFFFFF)
-    val Ink = Color(0xFF0F172A)
+    /**
+     * Light / dark switch. Snapshot state, so any composable that reads a color below
+     * recomposes when the theme flips. Set by [DicomCameraTheme] via [applyTheme].
+     */
+    private var dark by mutableStateOf(false)
 
-    /** Flat white chrome for top / bottom bars. */
-    val Chrome = Color(0xFFFFFFFF)
+    fun applyTheme(isDark: Boolean) {
+        if (dark != isDark) dark = isDark
+    }
 
-    /** Deep teal — primary fills / borders (white text). */
-    val Forest = Color(0xFF0F766E)
-    /** Mid turquoise — secondary fills & link text on light surfaces. */
-    val ForestMid = Color(0xFF0D9488)
-    /** Bright turquoise — accents & selected signals. */
+    val isDark: Boolean get() = dark
+
+    private fun pick(light: Long, darkValue: Long): Color =
+        Color(if (dark) darkValue else light)
+
+    /** Page canvas. */
+    val Linen get() = pick(0xFFFFFFFF, 0xFF0B1220)
+    /** Primary text / strong lines. */
+    val Ink get() = pick(0xFF0F172A, 0xFFE6EDF3)
+
+    /** Flat chrome for top / bottom bars (same as the canvas). */
+    val Chrome get() = Linen
+
+    /** Primary fill (buttons, selected states) and accent text. White text on light, dark text on dark. */
+    val Forest get() = pick(0xFF0F766E, 0xFF2DD4BF)
+    /** Secondary accent: link text and secondary fills. */
+    val ForestMid get() = pick(0xFF0D9488, 0xFF5EEAD4)
+    /** Bright turquoise signal; same in both modes. */
     val Teal = Color(0xFF2DD4BF)
     val TealSoft = Color(0x332DD4BF)
     val Emerald = Color(0xFF5EEAD4)
@@ -40,30 +63,37 @@ object DicomColors {
     val Slate950 = Color(0xFF0B1220)
     val Slate900 = Color(0xFF0F172A)
     val Slate800 = Color(0xFF1E293B)
-    val Slate700 = Color(0xFF334155)
-    val Slate500 = Color(0xFF64748B)
-    val Slate400 = Color(0xFF94A3B8)
+    val Slate700 get() = pick(0xFF334155, 0xFFB4C0D0)
+    val Slate500 get() = pick(0xFF64748B, 0xFF9AA8BC)
+    val Slate400 get() = pick(0xFF94A3B8, 0xFF64748B)
 
     val Gold = Color(0xFFD4A017)
     val GoldInk = Color(0xFF8A6A0A)
     val GoldSoft = Color(0x33D4A017)
 
     /** Solid lab-banner amber and its text. */
-    val Amber = Color(0xFFFBF1D0)
-    val AmberInk = Color(0xFF6B4F00)
+    val Amber get() = pick(0xFFFBF1D0, 0xFF3A2E0A)
+    val AmberInk get() = pick(0xFF6B4F00, 0xFFF5D77A)
 
-    val White = Color(0xFFFFFFFF)
-    val Panel = Color(0xFFFFFFFF)
-    val Hairline = Color(0xFFD7E0E0)
-    val Rose = Color(0xFFBE123C)
+    /** Surface of lists, panels and fields (white on light, canvas navy on dark). */
+    val White get() = pick(0xFFFFFFFF, 0xFF0B1220)
+    val Panel get() = White
+    /** Text and icons on a solid [Forest] / [Rose] fill. */
+    val OnFill get() = pick(0xFFFFFFFF, 0xFF0B1220)
+    /** Always-dark backdrop for camera and full-screen media previews. */
+    val Viewfinder = Color(0xFF0B1220)
+
+    val Hairline get() = pick(0xFFD7E0E0, 0xFF26334A)
+    val Rose get() = pick(0xFFBE123C, 0xFFFB7185)
     val RoseSoft = Color(0x22BE123C)
 
+    /** Readable content color for [background]: dark ink on bright fills, white on deep ones. */
     fun onColor(background: Color): Color {
         val r = background.red
         val g = background.green
         val b = background.blue
         val luminance = 0.2126f * r + 0.7152f * g + 0.0722f * b
-        return if (luminance > 0.55f) Ink else White
+        return if (luminance > 0.55f) Color(0xFF0B1220) else Color(0xFFFFFFFF)
     }
 }
 
@@ -97,28 +127,27 @@ object DicomShapes {
     val Search = Square
 }
 
-val BrandGradient = Brush.linearGradient(
-    listOf(DicomColors.Forest, DicomColors.Teal, DicomColors.Gold),
-)
+private fun dicomColorScheme(dark: Boolean): ColorScheme {
+    val base = if (dark) darkColorScheme() else lightColorScheme()
+    return base.copy(
+        primary = DicomColors.Forest,
+        onPrimary = DicomColors.OnFill,
+        secondary = DicomColors.Teal,
+        onSecondary = DicomColors.Viewfinder,
+        tertiary = DicomColors.Gold,
+        onTertiary = DicomColors.Viewfinder,
+        background = DicomColors.Linen,
+        onBackground = DicomColors.Ink,
+        surface = DicomColors.Panel,
+        onSurface = DicomColors.Ink,
+        surfaceVariant = if (dark) Color(0xFF111B2E) else Color(0xFFF1F5F5),
+        onSurfaceVariant = DicomColors.Slate700,
+        outline = DicomColors.Hairline,
+        error = DicomColors.Rose,
+    )
+}
 
-private val LightColors = lightColorScheme(
-    primary = DicomColors.Forest,
-    onPrimary = DicomColors.White,
-    secondary = DicomColors.Teal,
-    onSecondary = DicomColors.Ink,
-    tertiary = DicomColors.Gold,
-    onTertiary = DicomColors.Ink,
-    background = DicomColors.Linen,
-    onBackground = DicomColors.Ink,
-    surface = DicomColors.Panel,
-    onSurface = DicomColors.Ink,
-    surfaceVariant = Color(0xFFF1F5F5),
-    onSurfaceVariant = DicomColors.Slate700,
-    outline = DicomColors.Hairline,
-    error = DicomColors.Rose,
-)
-
-private val DicomTypography = Typography(
+private fun dicomTypography() = Typography(
     displaySmall = TextStyle(
         fontFamily = DicomType.Sans,
         fontWeight = FontWeight.ExtraBold,
@@ -204,11 +233,22 @@ private val DicomMaterialShapes = Shapes(
     extraLarge = RoundedCornerShape(0.dp),
 )
 
+/**
+ * @param darkTheme true for the dark palette. Callers resolve System / Light / Dark
+ * (see [nl.dicomcamera.app.settings.ThemeMode]) before passing it in.
+ */
 @Composable
-fun DicomCameraTheme(content: @Composable () -> Unit) {
+fun DicomCameraTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    content: @Composable () -> Unit,
+) {
+    // Must run before any child reads a DicomColors value.
+    DicomColors.applyTheme(darkTheme)
+    val typography = remember(darkTheme) { dicomTypography() }
+    val scheme = remember(darkTheme) { dicomColorScheme(darkTheme) }
     MaterialTheme(
-        colorScheme = LightColors,
-        typography = DicomTypography,
+        colorScheme = scheme,
+        typography = typography,
         shapes = DicomMaterialShapes,
         content = content,
     )

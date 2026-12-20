@@ -409,10 +409,10 @@ fun StatusBanner(
     tone: StatusTone = StatusTone.Info,
 ) {
     val (bg, fg, border) = when (tone) {
-        StatusTone.Info -> Triple(DicomColors.Forest, DicomColors.White, DicomColors.Forest)
+        StatusTone.Info -> Triple(DicomColors.Forest, DicomColors.OnFill, DicomColors.Forest)
         StatusTone.Warn -> Triple(DicomColors.Amber, DicomColors.AmberInk, DicomColors.Amber)
-        StatusTone.Error -> Triple(DicomColors.Rose, DicomColors.White, DicomColors.Rose)
-        StatusTone.Success -> Triple(DicomColors.Forest, DicomColors.White, DicomColors.Forest)
+        StatusTone.Error -> Triple(DicomColors.Rose, DicomColors.OnFill, DicomColors.Rose)
+        StatusTone.Success -> Triple(DicomColors.Forest, DicomColors.OnFill, DicomColors.Forest)
     }
     Text(
         text = text,
@@ -653,5 +653,41 @@ private fun BottomTabItem(
             maxLines = 1,
         )
         Spacer(Modifier.height(8.dp))
+    }
+}
+
+/**
+ * Equal-width flat choice row (e.g. System / Light / Dark): selected option is a solid
+ * [DicomColors.Forest] block, the others are outlined.
+ */
+@Composable
+fun ChoiceRow(
+    options: List<String>,
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Row(modifier = modifier.fillMaxWidth()) {
+        options.forEachIndexed { index, label ->
+            val selected = index == selectedIndex
+            Text(
+                text = label,
+                style = MaterialTheme.typography.titleSmall.copy(
+                    fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Bold,
+                ),
+                color = if (selected) DicomColors.OnFill else DicomColors.Ink,
+                textAlign = TextAlign.Center,
+                maxLines = 1,
+                modifier = Modifier
+                    .weight(1f)
+                    .background(if (selected) DicomColors.Forest else DicomColors.White)
+                    .border(
+                        1.dp,
+                        if (selected) DicomColors.Forest else DicomColors.Hairline,
+                    )
+                    .clickable { onSelect(index) }
+                    .padding(vertical = 13.dp),
+            )
+        }
     }
 }

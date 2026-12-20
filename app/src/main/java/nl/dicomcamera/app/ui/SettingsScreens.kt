@@ -36,7 +36,9 @@ import androidx.compose.ui.unit.dp
 import nl.dicomcamera.app.BuildConfig
 import nl.dicomcamera.app.R
 import nl.dicomcamera.app.settings.PacsSettings
+import nl.dicomcamera.app.settings.ThemeMode
 import nl.dicomcamera.app.ui.components.DicomTextField
+import nl.dicomcamera.app.ui.components.ChoiceRow
 import nl.dicomcamera.app.ui.components.ForestButton
 import nl.dicomcamera.app.ui.components.QuietOutlinedButton
 import nl.dicomcamera.app.ui.components.ScreenTitle
@@ -76,6 +78,8 @@ fun SettingsFlow(
     onDownloadLog: () -> Unit,
     onClearLog: () -> Unit,
     onExportAtna: () -> Unit,
+    themeMode: ThemeMode = ThemeMode.SYSTEM,
+    onThemeModeChange: (ThemeMode) -> Unit = {},
     onTitleChange: (String) -> Unit = {},
 ) {
     var section by remember { mutableStateOf(SettingsSection.Hub) }
@@ -117,6 +121,8 @@ fun SettingsFlow(
     when (section) {
         SettingsSection.Hub -> SettingsHub(
             draft = draft,
+            themeMode = themeMode,
+            onThemeModeChange = onThemeModeChange,
             onOpenTransport = { section = SettingsSection.Transport },
             onOpenLocal = { section = SettingsSection.LocalAe },
             onOpenRemote = { section = SettingsSection.RemoteDicom },
@@ -186,6 +192,8 @@ fun SettingsFlow(
 @Composable
 private fun SettingsHub(
     draft: PacsSettings,
+    themeMode: ThemeMode,
+    onThemeModeChange: (ThemeMode) -> Unit,
     onOpenTransport: () -> Unit,
     onOpenLocal: () -> Unit,
     onOpenRemote: () -> Unit,
@@ -217,6 +225,23 @@ private fun SettingsHub(
                     else -> "Operator mode — config locked (admin / MDM)."
                 },
                 tone = StatusTone.Info,
+            )
+        }
+
+        SoftPanel {
+            SectionLabel("Appearance")
+            ChoiceRow(
+                options = ThemeMode.entries.map { it.label },
+                selectedIndex = themeMode.ordinal,
+                onSelect = { onThemeModeChange(ThemeMode.entries[it]) },
+            )
+            Text(
+                when (themeMode) {
+                    ThemeMode.SYSTEM -> "Follows your phone setting."
+                    ThemeMode.LIGHT -> "Always light."
+                    ThemeMode.DARK -> "Always dark."
+                },
+                style = MaterialTheme.typography.bodySmall,
             )
         }
 
@@ -801,7 +826,7 @@ private fun TlsSwitchRow(
             enabled = !locked,
             colors = SwitchDefaults.colors(
                 checkedTrackColor = DicomColors.Forest,
-                checkedThumbColor = DicomColors.White,
+                checkedThumbColor = DicomColors.OnFill,
                 uncheckedTrackColor = DicomColors.Hairline,
                 uncheckedThumbColor = DicomColors.Slate500,
             ),
@@ -882,7 +907,7 @@ private fun EhrIdentitySection(
                     enabled = !locked,
                     colors = SwitchDefaults.colors(
                         checkedTrackColor = DicomColors.Forest,
-                        checkedThumbColor = DicomColors.White,
+                        checkedThumbColor = DicomColors.OnFill,
                         uncheckedTrackColor = DicomColors.Hairline,
                         uncheckedThumbColor = DicomColors.Slate500,
                     ),
@@ -925,7 +950,7 @@ private fun EhrIdentitySection(
                     enabled = !locked,
                     colors = SwitchDefaults.colors(
                         checkedTrackColor = DicomColors.Forest,
-                        checkedThumbColor = DicomColors.White,
+                        checkedThumbColor = DicomColors.OnFill,
                         uncheckedTrackColor = DicomColors.Hairline,
                         uncheckedThumbColor = DicomColors.Slate500,
                     ),
@@ -973,7 +998,7 @@ private fun EhrIdentitySection(
                     enabled = !draft.managedByMdm,
                     colors = SwitchDefaults.colors(
                         checkedTrackColor = DicomColors.Forest,
-                        checkedThumbColor = DicomColors.White,
+                        checkedThumbColor = DicomColors.OnFill,
                         uncheckedTrackColor = DicomColors.Hairline,
                         uncheckedThumbColor = DicomColors.Slate500,
                     ),
@@ -1038,7 +1063,7 @@ private fun LoggingSection(
                     onCheckedChange = onEnabledChange,
                     colors = SwitchDefaults.colors(
                         checkedTrackColor = DicomColors.Forest,
-                        checkedThumbColor = DicomColors.White,
+                        checkedThumbColor = DicomColors.OnFill,
                         uncheckedTrackColor = DicomColors.Hairline,
                         uncheckedThumbColor = DicomColors.Slate500,
                     ),

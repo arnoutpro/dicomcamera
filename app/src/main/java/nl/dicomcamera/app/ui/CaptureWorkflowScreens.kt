@@ -183,7 +183,7 @@ private fun BodyPartGrid(
                     Text(
                         text = label,
                         style = MaterialTheme.typography.labelLarge,
-                        color = if (isSelected) DicomColors.White else DicomColors.Ink,
+                        color = if (isSelected) DicomColors.OnFill else DicomColors.Ink,
                         modifier = Modifier
                             .weight(1f)
                             .background(
@@ -227,7 +227,7 @@ fun ReviewSessionScreen(
 
     // Full-screen preview uses the whole viewport (scroll layout was clipping/pixelating).
     previewItem?.let { item ->
-        Box(modifier = Modifier.fillMaxSize().background(DicomColors.Ink)) {
+        Box(modifier = Modifier.fillMaxSize().background(DicomColors.Viewfinder)) {
             ReviewFullPreview(
                 item = item,
                 modifier = Modifier.fillMaxSize(),
@@ -236,14 +236,14 @@ fun ReviewSessionScreen(
                 modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .fillMaxWidth()
-                    .background(DicomColors.Ink.copy(alpha = 0.82f))
+                    .background(DicomColors.Viewfinder.copy(alpha = 0.82f))
                     .padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text(
                     item.label,
                     style = MaterialTheme.typography.titleSmall,
-                    color = DicomColors.White,
+                    color = androidx.compose.ui.graphics.Color.White,
                 )
                 // High-contrast CTA on dark chrome — QuietOutlined (forest on dark) was easy to miss.
                 ForestButton(

@@ -87,6 +87,7 @@ import nl.dicomcamera.app.session.SessionItem
 import nl.dicomcamera.app.session.SessionItemStatus
 import nl.dicomcamera.app.settings.PacsSettings
 import nl.dicomcamera.app.settings.SettingsRepository
+import nl.dicomcamera.app.settings.ThemeMode
 import nl.dicomcamera.app.ui.components.ChromeBottomBar
 import nl.dicomcamera.app.ui.components.ChromeTopBar
 import nl.dicomcamera.app.ui.components.DicomDateField
@@ -161,6 +162,7 @@ fun Phase3App() {
     val scope = rememberCoroutineScope()
     val settingsRepo = remember { SettingsRepository(context) }
     val pacsSettings by settingsRepo.settings.collectAsState(initial = PacsSettings())
+    val themeMode by settingsRepo.themeMode.collectAsState(initial = ThemeMode.SYSTEM)
 
     val staging = remember {
         SecureStaging(File(context.filesDir, "staging").also { it.mkdirs() })
@@ -555,6 +557,8 @@ fun Phase3App() {
 
                 Destination.Settings -> SettingsFlow(
                     initial = pacsSettings,
+                    themeMode = themeMode,
+                    onThemeModeChange = { mode -> scope.launch { settingsRepo.setThemeMode(mode) } },
                     connectivityStatus = statusNote,
                     logSummary = run {
                         logUiTick
@@ -1344,14 +1348,14 @@ private fun CaptureSessionScreen(
             background = DicomColors.Forest,
             border = DicomColors.Forest,
         ) {
-            SectionLabel("Confirm patient", color = DicomColors.White)
+            SectionLabel("Confirm patient", color = DicomColors.OnFill)
             Text(
                 text = patientBanner,
-                style = MaterialTheme.typography.titleMedium.copy(color = DicomColors.White),
+                style = MaterialTheme.typography.titleMedium.copy(color = DicomColors.OnFill),
             )
             Text(
                 text = "Capture multiple photos/videos, then Send all.",
-                style = MaterialTheme.typography.bodySmall.copy(color = DicomColors.White),
+                style = MaterialTheme.typography.bodySmall.copy(color = DicomColors.OnFill),
             )
         }
 
@@ -1509,8 +1513,8 @@ private fun CaptureSessionScreen(
                                     else -> DicomColors.Amber
                                 },
                                 foreground = when (item.status) {
-                                    SessionItemStatus.STORED -> DicomColors.White
-                                    SessionItemStatus.FAILED -> DicomColors.White
+                                    SessionItemStatus.STORED -> DicomColors.OnFill
+                                    SessionItemStatus.FAILED -> DicomColors.OnFill
                                     else -> DicomColors.AmberInk
                                 },
                                 mono = true,
@@ -1636,7 +1640,7 @@ private fun ResultScreen(
         ) {
             SectionLabel(
                 if (success) "Success" else "Incomplete",
-                color = if (success) DicomColors.White else DicomColors.AmberInk,
+                color = if (success) DicomColors.OnFill else DicomColors.AmberInk,
             )
             Text(
                 text = if (success) {
@@ -1645,13 +1649,13 @@ private fun ResultScreen(
                     "Batch incomplete — check pending / session"
                 },
                 style = MaterialTheme.typography.titleLarge,
-                color = if (success) DicomColors.White else DicomColors.AmberInk,
+                color = if (success) DicomColors.OnFill else DicomColors.AmberInk,
             )
             Text(
                 message,
                 style = MaterialTheme.typography.bodyMedium,
                 fontFamily = DicomType.Mono,
-                color = if (success) DicomColors.White else DicomColors.AmberInk,
+                color = if (success) DicomColors.OnFill else DicomColors.AmberInk,
             )
         }
         ForestButton(text = "Done", onClick = onDone, modifier = Modifier.fillMaxWidth())

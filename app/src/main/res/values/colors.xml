@@ -5,6 +5,8 @@
     <color name="rebost_teal">#2DD4BF</color>
     <color name="rebost_gold">#D4A017</color>
     <color name="rebost_linen">#F4F7F7</color>
+    <!-- Window background before Compose draws (flat white; dark navy in values-night). -->
+    <color name="window_background">#FFFFFF</color>
     <color name="rebost_ink">#0F172A</color>
     <color name="rebost_chrome">#EAF6F4</color>
     <color name="rebost_panel">#FCFEFE</color>

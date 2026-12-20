@@ -468,10 +468,12 @@ fun DicomTextField(
     singleLine: Boolean = true,
     enabled: Boolean = true,
     visualTransformation: VisualTransformation = VisualTransformation.None,
+    trailingIcon: (@Composable () -> Unit)? = null,
 ) {
     OutlinedTextField(
         value = value,
         onValueChange = onValueChange,
+        trailingIcon = trailingIcon,
         label = {
             Text(
                 label,

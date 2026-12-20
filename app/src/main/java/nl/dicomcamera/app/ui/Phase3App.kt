@@ -39,6 +39,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
@@ -1144,15 +1145,34 @@ private fun WorklistTab(
                 SoftPanel {
                     SectionLabel("EHR identity (barcode / Patient ID)")
                     Text(
-                        "Scan with a keyboard-wedge barcode scanner into Patient ID, or type the ID. Then look up demographics via FHIR and/or HL7.",
+                        "Scan the wristband barcode with the camera button, use a keyboard-wedge scanner, or type the ID. Then look up demographics via FHIR and/or HL7.",
                         style = MaterialTheme.typography.bodySmall,
                         color = DicomColors.Slate700,
                     )
+                    var scanning by remember { mutableStateOf(false) }
                     DicomTextField(
                         value = patient.patientId,
                         onValueChange = { onPatientChange(patient.copy(patientId = it.trim())) },
                         label = "Patient ID / barcode *",
+                        trailingIcon = {
+                            IconButton(onClick = { scanning = true }) {
+                                Icon(
+                                    Icons.Default.QrCodeScanner,
+                                    contentDescription = "Scan barcode",
+                                    tint = DicomColors.Forest,
+                                )
+                            }
+                        },
                     )
+                    if (scanning) {
+                        BarcodeScannerDialog(
+                            onResult = { code ->
+                                onPatientChange(patient.copy(patientId = code.trim()))
+                                scanning = false
+                            },
+                            onDismiss = { scanning = false },
+                        )
+                    }
                     DicomTextField(
                         value = patient.patientName,
                         onValueChange = { onPatientChange(patient.copy(patientName = it)) },

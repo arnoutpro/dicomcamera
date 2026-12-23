@@ -18,4 +18,11 @@ class DicomUidTest {
         val b = DicomUid.newUid()
         assertThat(a).isNotEqualTo(b)
     }
+
+    @Test
+    fun implementationClassUid_is_under_the_organisation_root() {
+        val uid = PhotographicImageEncoder.IMPLEMENTATION_CLASS_UID
+        assertThat(uid).isEqualTo("1.3.6.1.4.1.68233.2")
+        assertThat(uid.length).isAtMost(64)
+    }
 }

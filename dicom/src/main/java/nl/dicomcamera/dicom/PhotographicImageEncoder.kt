@@ -136,7 +136,7 @@ class PhotographicImageEncoder(
     }
 
     companion object {
-        const val IMPLEMENTATION_CLASS_UID = "2.25.33300112233445566778899"
+        const val IMPLEMENTATION_CLASS_UID = "1.3.6.1.4.1.68233.2"
         const val IMPLEMENTATION_VERSION = "DICOMCAM_0_5"
     }
 }

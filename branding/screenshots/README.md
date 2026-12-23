@@ -1,6 +1,6 @@
 # App screenshots
 
-Renders of the current flat UI (v1.0.0, light and dark) used in the root README. They are design renders of the app screens, not device captures. Replace them with real device screenshots when convenient.
+Renders of the current flat UI (v1.0.1, light and dark) used in the root README. They are design renders of the app screens, not device captures. Replace them with real device screenshots when convenient.
 
 | File | Screen |
 |---|---|

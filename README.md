@@ -207,7 +207,7 @@ branding/     Icons, banners, Play Store graphics
 
 ## Roadmap snapshot
 
-**Current version:** 1.0.1 (staging lab build). Latest changes: flat redesign, dark mode, barcode scan, edge-to-edge layout, new app icon, own DICOM Implementation Class UID.
+**Current version:** 1.0.2 (staging lab build). Latest changes: flat redesign, dark mode, barcode scan, edge-to-edge layout, new app icon, own DICOM Implementation Class UID, Study/Series/SOP UIDs under the own root (`1.3.6.1.4.1.68233`).
 
 Phases **0–5** are implemented in-repo (foundations → store → worklist/append → video/session → dual-stack/MDM/ATNA → FHIR/HL7 + compliance drafts).
 

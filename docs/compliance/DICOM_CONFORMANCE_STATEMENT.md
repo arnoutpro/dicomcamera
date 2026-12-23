@@ -56,7 +56,7 @@ One logical Application Entity. Transport mode is site-configurable (`DIMSE` or 
 
 1. Resolve patient/order (MWL C-FIND, Study Root C-FIND / QIDO-RS, Manual, or EHR FHIR/HL7 — EHR is outside DICOM).  
 2. Capture photo (JPEG) and/or video (MP4/H.264).  
-3. Encode DICOM File Meta + dataset; generate Study/Series/SOP Instance UIDs (`2.25.*` UUID OID arc) unless appending to an existing Study Instance UID.  
+3. Encode DICOM File Meta + dataset; generate Study/Series/SOP Instance UIDs (`1.3.6.1.4.1.68233.<UUID as decimal>`, the organisation root) unless appending to an existing Study Instance UID.  
 4. Store via C-STORE or STOW-RS; on success, wipe local pixels; on failure, keep an encrypted ephemeral pending queue (manual retry).  
 
 ### 1.2 Functional definitions of AEs

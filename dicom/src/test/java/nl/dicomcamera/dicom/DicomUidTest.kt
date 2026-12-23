@@ -5,10 +5,12 @@ import org.junit.Test
 
 class DicomUidTest {
     @Test
-    fun newUid_uses_uuid_oid_arc() {
+    fun newUid_uses_the_organisation_root() {
         val uid = DicomUid.newUid()
-        assertThat(uid).startsWith("2.25.")
-        assertThat(uid.length).isGreaterThan(10)
+        assertThat(uid).startsWith("1.3.6.1.4.1.68233.")
+        assertThat(uid.length).isGreaterThan(18)
+        assertThat(uid.length).isAtMost(64)
+        assertThat(uid).matches("[0-9]+(\\.[0-9]+)+")
         assertThat(uid).doesNotContain("..")
     }
 

@@ -215,7 +215,7 @@ Phases **0–5** are implemented in-repo (foundations → store → worklist/app
 - MDR classification with counsel  
 - DPIA/GEB + verwerkersovereenkomst per site  
 - Validation against a second commercial PACS/VNA  
-- Organisational DICOM UID root (replace temporary `2.25.*`)  
+- ~~Organisational DICOM UID root (replace temporary `2.25.*`)~~ done: `1.3.6.1.4.1.68233` (Study/Series/SOP UIDs), Implementation Class UID `1.3.6.1.4.1.68233.2`  
 
 ---
 

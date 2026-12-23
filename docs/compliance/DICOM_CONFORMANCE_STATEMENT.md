@@ -4,7 +4,7 @@
 **Product:** Arnout.pro DICOM Camera (Android)  
 **Document version:** 1.0  
 **Software versions covered:** `0.6.x` (staging/dev builds; Implementation Version Name in File Meta may still read `DICOMCAM_0_5` until a coordinated encoder bump)  
-**Implementation Class UID:** `2.25.33300112233445566778899`  
+**Implementation Class UID:** `1.3.6.1.4.1.68233.2`  
 **Implementation Version Name:** `DICOMCAM_0_5`  
 **Date:** 2026-08-12  
 
@@ -93,7 +93,7 @@ Typical: Verification (optional) → MWL or Study FIND → Store one or more SOP
 | General | Initiates associations as SCU; does not accept incoming associations |
 | Number of associations | One concurrent association per operation (echo / store / find) |
 | Asynchronous | Not used (no async operations window) |
-| Implementation Class UID | `2.25.33300112233445566778899` |
+| Implementation Class UID | `1.3.6.1.4.1.68233.2` |
 | Implementation Version Name | `DICOMCAM_0_5` |
 | Called / Calling AE Titles | Configurable; default calling `DICOMCAM` |
 | TLS | Optional for DIMSE (`pacs_use_tls`); uses Android system trust store (hospital CA via MDM). DICOMweb uses HTTPS when the configured URL is `https://` |
@@ -231,7 +231,7 @@ Person Names use DICOM PN (`FAMILY^GIVEN`). UI may display a humanised form; sto
 |---|---|
 | Lab validation | Orthanc (DIMSE + DICOMweb + MWL plugin) exercised in development |
 | Second commercial / VNA | Required for Phase 4 exit criterion — record per pilot site |
-| Implementation Class UID | Temporary `2.25.*` — replace with organisational OID before formal production branding |
+| Implementation Class UID | `1.3.6.1.4.1.68233.2` (IANA Private Enterprise Number 68233) |
 | Storage Commitment / MPPS | Out of scope for current MVP |
 | Formal “signed” release of this statement | Product/regulatory process; content above is the technical baseline |
 
